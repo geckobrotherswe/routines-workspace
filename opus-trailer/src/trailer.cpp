@@ -14,7 +14,7 @@ static void frameAt(float t, Frame& f, Film& m) {
   else if (t < T_DROP) scenePoint(f, t - T_POINT, m);
   else if (t < T_LIGHT) { float d = t - T_DROP; sceneTerrain(f, d, 0, m); shake(d, .016f); m.exposure *= 1 + 5 * easeIn((d - 7.35f) / .65f, 2.5f); m.white = easeIn((d - 7.6f) / .4f, 2) * .85f; }
   else if (t < T_GRAV) { float d = t - T_LIGHT; sceneLight(f, d, 0, m); m.white = std::exp(-d * 11) * .85f; m.white = std::max(m.white, easeIn((d - 5.6f) / .4f, 2.5f)); }
-  else if (t < T_INF) { float d = t - T_GRAV; sceneGravity(f, d, 0, m); m.white = std::exp(-d * 5); shake(d, .012f); m.zoom *= 1 + .5f * easeIn((d - 7.4f) / .6f, 3); m.fade = 1 - .9f * easeIn((d - 7.6f) / .4f, 2); }
+  else if (t < T_INF) { float d = t - T_GRAV; sceneGravity(f, d, 0, m); m.white = std::exp(-d * 16); m.exposure *= 1 + 5 * std::exp(-d * 4.5f); shake(d, .012f); m.zoom *= 1 + .5f * easeIn((d - 7.4f) / .6f, 3); m.fade = 1 - .9f * easeIn((d - 7.6f) / .4f, 2); }
   else if (t < T_LIFE) { float d = t - T_INF; sceneInfinity(f, d, 0, m); kick(d, 1.6f); m.fade = 1 - easeIn((d - 5.4f) / .6f, 1.6f); }
   else if (t < T_MONT) { float d = t - T_LIFE; sceneLife(f, d, 0, m); m.fade = sstepf(0, .9f, d); m.exposure *= 1 + 1.2f * easeIn((d - 5) / 1.f, 2); }
   else if (t < T_STOP) { int i = 0; while (MONTAGE[i + 1].t <= t + 1e-4f) i++; const Shot& s = MONTAGE[i]; float d = t - s.t; play(s.scene, f, s.lt + d, s.cut, m); m.white = 0; kick(d, .8f); m.zoom *= 1 + .06f * d * 2; m.ca += .004f; m.exposure *= 1 + 1.2f * std::exp(-d * 18); m.white = easeIn((t - 59.8f) / .2f, 2) * .9f; }

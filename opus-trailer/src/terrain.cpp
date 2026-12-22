@@ -170,7 +170,7 @@ void sceneTerrain(Frame& f, float t, int cut, Film& film) {
   V3 sunC = V3(F(2.9f), F(1.38f), F(.62f)) * F(2.1f);
   float wave = cut ? 1e5f : t < 0 ? 0 : 1.2f + 34 * std::pow(t / .9f, 2.2f); if (t > .9f) wave = 1e5f;
   float wa = cut ? 0 : sstepf(1.0f, 2.4f, t) * (1 - sstepf(7.0f, 7.8f, t));
-  rays(f, QUAL > 1 ? 4 : 1, [&](F sx, F sy, F tm, F jit) {
+  rays(f, QUAL > 1 ? (H > 1440 ? 2 : 4) : 1, [&](F sx, F sy, F tm, F jit) {
     V3 o = mix((V3)a.o, (V3)b.o, tm), d = normalize(V3(sx * F(a.fov), (sy - F(a.shift)) * F(a.fov), F(1.f)));
     F T = march(o, d, F(.05f) + jit * F(.02f), 36.f, 380, px, 0xFFFF);
     F tw = sel(d.y < F(-1e-4f), -o.y / vmin(d.y, -1e-4f), F(1e5f)); M wat = tw < T; T = vmin(T, tw); M sk = T > F(100.f);

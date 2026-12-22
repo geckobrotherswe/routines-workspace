@@ -7,7 +7,7 @@ An 88-second film rendered and scored entirely from C++ source. It uses no image
     ./render.sh 60 1920      # 60 fps
     ./render.sh 30 3840      # 4K
 
-Needs Linux, `clang++`, `ffmpeg` and a CPU with AVX-512. Rendering resumes from `build/seg` if interrupted; delete that folder after changing any source.
+Needs Linux, `clang++`, `ffmpeg` and a CPU with AVX-512. Rendering resumes from `build/seg-<width>-<fps>` if interrupted; delete that folder after changing any source.
 
 | file | what it does |
 |---|---|

@@ -11,7 +11,7 @@ void sceneLight(Frame& f, float t, int cut, Film& film) {
   const TextTex& G = cut == 1 ? g2 : cut == 2 ? g3 : g1;
   static std::unique_ptr<Splat> S; if (!S) S.reset(new Splat); S->clear();
   float zoom = cut ? 1.15f : mixf(.80f, .92f, easeIO(t / 6)), yo = cut == 1 ? .5f : cut == 2 ? .5f : .33f;     // glyph units -> screen
-  const int B = 512; int per = (QUAL > 1 ? 2600 : 500) * (H / 1080.f > .6f ? 1.f : .5f);
+  const int B = 512; int per = (QUAL > 1 ? 2600 : 500) * (H > 1440 ? 1.6f : H > 650 ? 1.f : .5f);
   float on = cut ? 1 : easeOut(t / .35f, 2), flare = cut ? 0 : easeIn((t - 5.2f) / .8f, 3);
   parFor(B, [&](int b, int tid) {
     Rng r((uint64_t)FRAME * 7919 + b);

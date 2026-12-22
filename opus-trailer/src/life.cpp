@@ -38,7 +38,7 @@ void sceneLife(Frame& f, float t, int cut, Film& film) {
   }
   js.push_back({f3(-1.75f, -1.5f, -1.5f), .42f, 1, .35f, 1.f, .70f, .22f, 9, f3(1, .4f, .2f), f3(.5f, .6f, 1), .55f});
   for (size_t ji = 0; ji < js.size(); ji++) {
-    const Jelly& j = js[ji]; bool hero = ji == 0; float q8 = QUAL > 1 ? 1.f : .35f; int blocks = 64; int total = (int)((hero ? 5200000 : 420000 + 900000 * j.size * j.size / (1 + j.pos.z * .3f)) * q8);
+    const Jelly& j = js[ji]; bool hero = ji == 0; float q8 = QUAL > 1 ? (H > 1440 ? 2.f : 1.f) : .35f; int blocks = 64; int total = (int)((hero ? 5200000 : 420000 + 900000 * j.size * j.size / (1 + j.pos.z * .3f)) * q8);
     float e = j.light * (hero ? 1.55f : .30f * j.size * 2) / total * 1000;
     float zc = dot(bodyAt(j, t) - cam.o, cam.d); if (zc < .3f) continue;
     parFor(blocks, [&](int b, int tid) {

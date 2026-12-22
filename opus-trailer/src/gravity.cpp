@@ -37,7 +37,7 @@ void sceneGravity(Frame& f, float t, int cut, Film& film) {
   float slide = easeIO((t - 3.4f) / 5.2f), wu = mixf(.95f, -.10f, slide) - .02f * t, ww = mixf(-.17f, .03f, slide);  // word drifts behind the hole
   float wa = cut ? 0 : sstepf(2.5f, 3.6f, t);
   F time(t * 2.6f + 34.f);
-  rays(f, QUAL > 1 ? 4 : 1, [&](F sx, F sy, F tm, F jit) {
+  rays(f, QUAL > 1 ? (H > 1440 ? 2 : 4) : 1, [&](F sx, F sy, F tm, F jit) {
     Ray r = camRay(c0, c1, tm, sx, sy); V3 p = r.o, v = r.d;
     F b = dot(p, v), R2(15.5f * 15.5f), disc_ = b * b - dot(p, p) + R2;   // skip empty space up to r = 15.5
     M miss = disc_ < F(0.f); F adv = sel(dot(p, p) > R2, -b - vsqrt(disc_), F(0.f));

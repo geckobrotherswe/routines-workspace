@@ -119,7 +119,7 @@ void drawText(Frame& f, const Text& t, float cx, float cy, float size, float w, 
   });
 }
 TextTex::TextTex(const Text& t, float wt, float res, float pad) {
-  width = t.width; w = (int)((t.width + 2 * pad) * res) + 2; h = (int)((1.4f + 2 * pad) * res) + 2; sx = sy = res; x0 = -t.width * .5f - pad; y0 = -.4f - pad;
+  res *= std::max(1.f, H / 1080.f); width = t.width; w = (int)((t.width + 2 * pad) * res) + 2; h = (int)((1.4f + 2 * pad) * res) + 2; sx = sy = res; x0 = -t.width * .5f - pad; y0 = -.4f - pad;
   d.assign((size_t)w * h, 9.f);
   parFor(h, [&](int y, int) { for (int x = 0; x < w; x++) {
     float X = x / sx + x0 + t.width * .5f, Y = y / sy + y0, m = 9;

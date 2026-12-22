@@ -99,8 +99,8 @@ void develop(Frame& f, const Film& s, std::vector<uint8_t>& out) {
     Img full(W, H);
     std::copy(f.c[k].begin(), f.c[k].begin() + (size_t)W * H, full.p.begin());
     std::vector<Img> py; py.push_back(down(full));
-    for (int i = 1; i < 7; i++) py.push_back(down(py.back()));
-    Img q = py[1];                                       // streak from quarter res
+    int lv = 7 + std::max(0, (int)std::lround(std::log2(H / 1080.f))), sk = lv - 6; for (int i = 1; i < lv; i++) py.push_back(down(py.back()));   // same glow at any resolution
+    Img q = py[sk];                                      // streak from quarter res (of 1080p)
     parFor(q.h, [&](int y, int) {
       float* r = &q.p[(size_t)y * q.w]; std::vector<float> a(r, r + q.w), b(r, r + q.w);
       float dec = std::pow(0.955f, 480.f / q.w);
@@ -111,7 +111,8 @@ void develop(Frame& f, const Film& s, std::vector<uint8_t>& out) {
       for (int x = 0; x < q.w; x++) r[x] = (a[x] + b[x]) * (1 - dec);
     });
     st.push_back(q);
-    for (int i = 6; i > 0; i--) upAdd(py[i - 1], py[i], 1.05f, 0.75f);
+    for (int i = lv - 1; i >= sk; i--) upAdd(py[i - 1], py[i], 1.05f, 0.75f);
+    for (int i = sk - 1; i > 0; i--) upAdd(py[i - 1], py[i], 1.f, 0.f);
     bl.push_back(py[0]);
   }
   float bn = 0.24f * s.bloom / 0.10f * 0.10f / 0.24f * 0.42f;

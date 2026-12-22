@@ -26,7 +26,7 @@ void sceneInfinity(Frame& f, float t, int cut, Film& film) {
   f3 wp = path(pos(cut ? -99.f : 4.6f)); Cam cw = camAt(3.4f);
   float wa = cut ? 0 : sstepf(.5f, 1.4f, t);
   float px = 2.f / H * c0.fov;
-  rays(f, QUAL > 1 ? 4 : 1, [&](F sx, F sy, F tm, F jit) {
+  rays(f, QUAL > 1 ? (H > 1440 ? 2 : 4) : 1, [&](F sx, F sy, F tm, F jit) {
     Ray r = camRay(c0, c1, tm, sx, sy); V3 col(F(0.f));
     F T(.012f), gl(0.f); M live = 0xFFFF; Map m{F(0.f), F(0.f), F(0.f)};
     for (int i = 0; i < 150 && live; i++) {

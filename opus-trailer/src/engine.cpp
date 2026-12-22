@@ -33,14 +33,14 @@ void radial(Frame& f, float cx, float cy, float len, f3 tint, float keep, float 
       a[((size_t)y * w + x) * 3 + k] = std::max(0.f, v - thresh);
     }
   });
-  float px = (cx + asp()) * .25f * H, py = (1 - cy) * .25f * H, L = len;
+  float px = (cx + asp()) * .25f * H, py = (1 - cy) * .25f * H, L = std::pow(1 - .93f * len, .125f), G = .857f * L;   // steps in a fixed ratio, so the passes interleave without gaps
   for (int pass = 0; pass < 3; pass++) {
     parFor(h, [&](int y, int) {
       for (int x = 0; x < w; x++) {
         float s[3] = {0, 0, 0}, wt = 0;
         for (int i = 0; i < 8; i++) {
-          float t = 1 - L * i / 8.f, X = px + (x - px) * t, Y = py + (y - py) * t;
-          int xi = (int)std::floor(X), yi = (int)std::floor(Y); float fx = X - xi, fy = Y - yi, q = pass ? 1.f : 1 - 0.75f * i / 8.f;
+          float t = std::pow(L, (float)i), X = px + (x - px) * t, Y = py + (y - py) * t;
+          int xi = (int)std::floor(X), yi = (int)std::floor(Y); float fx = X - xi, fy = Y - yi, q = std::pow(G, (float)i);
           wt += q;
           if (xi < 0 || yi < 0 || xi >= w - 1 || yi >= h - 1) continue;
           const float* p = &a[((size_t)yi * w + xi) * 3];
@@ -49,7 +49,7 @@ void radial(Frame& f, float cx, float cy, float len, f3 tint, float keep, float 
         for (int k = 0; k < 3; k++) b[((size_t)y * w + x) * 3 + k] = s[k] / wt;
       }
     });
-    a.swap(b); L /= 8;
+    a.swap(b); L = std::pow(L, .125f); G = std::pow(G, .125f);
   }
   float tt[3] = {tint.x, tint.y, tint.z};
   parFor(H, [&](int y, int) {

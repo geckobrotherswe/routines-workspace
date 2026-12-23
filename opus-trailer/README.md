@@ -4,6 +4,7 @@ An 88-second film rendered and scored entirely from C++ source. It uses no image
 `ffmpeg` is used only to encode the result.
 
     ./render.sh              # 1080p30 -> opus-5.6-trailer.mp4
+    ./render.sh 60 3840 trailer.mov   # 4K60; a .mov gets 24-bit PCM sound, an .mp4 gets AAC
     ./render.sh 60 1920      # 60 fps
     ./render.sh 30 3840      # 4K
 
